@@ -89,8 +89,29 @@ Double-check that you are entering the backup code exactly as you set it - it is
 - **I failed to set a backup code on the first login and cannot get past the prompt**
 If you entered an invalid code and the setup failed, the program cannot proceed until a valid backup code is saved. To reset and start fresh:
 1. Close the program
-2. Navigate to **`docs/data/`** on the flash drive
+2. Navigate to **`data/`** alongside the executable or repository root
 3. Delete the file **`inventory.db`**
 4. Relaunch **`InventoryManager.exe`** - the database will be recreated automatically and you can log in and set your backup code again
 
 > **Note:** Deleting `inventory.db` will erase all saved inventory data. Only do this if you have no data worth keeping or have a backup copy saved elsewhere.
+## Running From Source
+
+Requires Python 3.10+ with `tkinter`:
+
+```bash
+pip install -r requirements.txt
+python src/main.py
+```
+
+## Tests
+
+From the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Documentation & License
+
+- [Software Documentation](docs/software_documentation.pdf)
+- Licensed under the [MIT License](LICENSE).

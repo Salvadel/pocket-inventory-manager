@@ -5,7 +5,6 @@ Handles all interactions with the SQLite database, data access layer and handles
 import sqlite3 # For SQLite database operations
 from pathlib import Path # For handling file paths
 from contextlib import contextmanager # For managing database connections
-from fpdf import FPDF # For PDF export functionality
 import sys # for file pathing
 
 # Make sure the database file is created in the correct location whether running from source or as a bundled executable
@@ -257,6 +256,10 @@ def update_to_buy_quantity(item_id, quantity_needed):
     
 # A function to export the To-Buy list to a PDF file, it takes a filename as input and calls the database function to retrieve the items in the To-Buy list, then formats that data into a PDF document and saves it with the given filename
 def export_to_pdf(items, filename):
+    try:
+        from fpdf import FPDF
+    except ImportError as exc:
+        raise ImportError("fpdf2 is required for PDF export. Install with: pip install -r requirements.txt") from exc
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial", size=12)

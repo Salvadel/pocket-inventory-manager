@@ -17,5 +17,3 @@ def main() -> None:
 # Run Main
 if __name__ == "__main__":
     main()
-
-# Backup code is Backup123!
